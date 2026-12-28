@@ -1,3 +1,5 @@
+@font-face{font-family:SC;src:url(fonts/sofia-sans-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020}
+@font-face{font-family:SC;src:url(fonts/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 @font-face{font-family:SS;src:url(fonts/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020}
 @font-face{font-family:SS;src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 /* krāsas no uzņēmuma: zils kā dežūrauto krāsa, pelēks kā vairogs */
@@ -117,3 +119,29 @@ dialog{margin:auto;border:0;padding:0;border-radius:var(--r);max-width:min(92vw,
 #offer .btn{background:#fff;color:var(--navy);padding-left:18px;padding-right:18px}#offer .x{background:none;right:8px;top:8px}
 @media(max-width:960px){#offer{left:0;right:0;bottom:0;width:auto;padding:22px 20px calc(14px + env(safe-area-inset-bottom));border-radius:var(--r) var(--r) 0 0;box-shadow:0 -8px 30px rgba(10,15,30,.3)}}
 @media(prefers-reduced-motion:no-preference){#offer{animation:offer .35s ease-out}@keyframes offer{from{transform:translateY(110%)}}}
+
+/* ---- tumšais izskats kā pirmajā versijā: melns, dzintara krāsa no logu gaismas, šaurs virsrakstu burts ----
+   pieteikums (.plan) apzināti paliek gaišs un nemainīts */
+:root{--bk:#0a0d14;--bk2:#151a25;--am:#ffab1a;--dim:#a9b1c0}
+html,body{background:var(--bk)}body{color:#f3f5f8}.plan{color:var(--ink)}
+.hero h1,.services h2,.services h3,.letters h2,.reg h2,.contact h2,.phones,#offer h2,.pop-head h2{font-family:SC,sans-serif;font-weight:850;letter-spacing:-.01em}
+.services h2,.letters h2,.reg h2,.contact h2{font-size:clamp(44px,5.4vw,84px);line-height:.95;text-wrap:balance}
+.hero{background:var(--bk)}.hero h1{font-size:clamp(56px,min(9vw,16svh),160px);line-height:.92;text-transform:uppercase;max-width:9.5em;font-weight:900}
+.btn.white,#offer .btn{background:var(--am);color:var(--bk)}.btn.white:hover{background:#ffc04d}
+.top.stuck,.top.open{background:var(--bk);color:#fff}.top.stuck{box-shadow:0 1px 0 #262d3b}.top nav a.cur{text-decoration-color:var(--am)}
+.top .call{background:var(--am);color:var(--bk);border-radius:10px;padding:10px 16px;margin-left:10px}
+.services{align-items:start}.s-left img{aspect-ratio:1/1;object-position:40% 0}
+.services li{border-color:#2b3242;align-items:baseline;padding:20px 0}.services li p{color:var(--dim)}
+.services h3{font-size:clamp(34px,3.1vw,48px);line-height:1}.services li:hover h3 a{text-decoration:none;color:var(--am)}
+.letters>div>p{color:var(--dim)}.letters .link{color:#fff}figcaption{color:var(--dim)}
+.letters figure{margin:0;padding:24px 0;border-top:1px solid #2b3242}.letters figure:first-child{border:0;padding-top:0}.letters figure:last-child{padding-bottom:0}
+.reg{background:var(--am);color:var(--bk);padding:clamp(40px,5vw,76px) var(--pad)}.reg p{margin:18px 0 0;max-width:26em}.reg a{font-weight:700}
+.reg dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-top:2px solid var(--bk)}.reg dl>div:last-child{border-bottom:2px solid var(--bk)}.reg dd{margin:0;font:800 clamp(25px,2.3vw,34px)/1.1 SC,sans-serif;text-align:right}
+.contact{background:var(--bk2)}.phones{font-size:clamp(46px,5.4vw,84px);line-height:1.02;margin-top:22px}.phones a:first-child{color:var(--am)}
+.contact .firm{align-self:end}
+.pop-head{background:var(--bk)}
+#offer{background:var(--am);color:var(--bk)}#offer h2{font-size:36px;line-height:1}#offer .btn{background:var(--bk);color:#fff}#offer .acts a{color:var(--bk)}#offer .x{color:var(--bk)}
+.bar{background:var(--bk);box-shadow:0 -1px 0 #262d3b}.bar a{color:#fff;box-shadow:inset 0 0 0 2px #4a5366}.bar a+a{background:var(--am);color:var(--bk);box-shadow:none}
+@media(max-width:960px){.top nav{background:var(--bk);color:#fff;box-shadow:0 1px 0 #262d3b}
+ .hero h1{font-size:clamp(46px,min(15.2vw,8.8svh),110px)}.services li{padding:16px 0}.s-left img{aspect-ratio:4/3}#offer h2{font-size:34px}}
+@media(max-width:960px) and (max-height:520px) and (orientation:landscape){.hero h1{font-size:40px}}
