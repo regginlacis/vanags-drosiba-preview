@@ -18,7 +18,31 @@ addEventListener('scroll',stick,{passive:true});stick();
 const f=$('#form'),val=n=>f.elements[n].value.trim(),done=$('#done');
 if(f.dataset.send)$('button[value=mail]',f).textContent='Nosūtīt pieteikumu';
 const text=nl=>['Kas jāsargā: '+val('what'),val('info')&&'Kur un kad: '+val('info'),'Tālrunis: '+val('phone')].filter(Boolean).join(nl);
-$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$(`#what input[value="${a.dataset.pick}"]`).checked=true}));
+/* pakalpojums atveras logā: tā pati forma uz laiku pārceļas uz logu, pakalpojums jau izvēlēts */
+const pop=$('#pop'),home=f.parentElement;let picked;
+const pick=()=>{$(`#what input[value="${picked}"]`).checked=true};
+const openPop=a=>{seen();
+  picked=a.dataset.pick;pick();$('#popT').textContent=a.textContent;$('#popP').textContent=$('p',a.closest('li')).textContent;
+  $('#err').textContent='';f.elements.phone.removeAttribute('aria-invalid');$('#done').hidden=$('#ok').hidden=true;
+  $('#popF').append(f);pop.showModal();pop.scrollTop=0};
+$$('[data-pick]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPop(a)}));
+
+/* piedāvājums: pats parādās vienu reizi apmeklējumā, pēc 15 sekundēm vai kad pakalpojumi ir apskatīti; netraucē, ja jau raksta pieteikumu */
+const off=$('#offer');let was=false;
+try{was=!!sessionStorage.piedavajums}catch{}
+function seen(){was=true;off.hidden=true;try{sessionStorage.piedavajums=1}catch{}}
+const show=()=>{
+  if(was||document.hidden||$('dialog[open]')||nav.classList.contains('open')||f.contains(document.activeElement)||val('info')||val('phone'))return;
+  const b=$('#pieteikt').getBoundingClientRect(),k=$('#kontakti').getBoundingClientRect();
+  if(b.top<innerHeight*.7&&b.bottom>innerHeight*.3||k.top<innerHeight*.7)return; /* forma vai kontakti jau ir acu priekšā */
+  seen();off.hidden=false};
+const t0=Date.now();
+setInterval(()=>{if(!was&&(Date.now()-t0>15000||Date.now()-t0>5000&&scrollY>innerHeight*.6))show()},1000);
+$('.x',off).onclick=seen;$('#offGo').onclick=()=>openPop($('.services [data-pick="Konsultācija"]'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!off.hidden)seen()});
+pop.addEventListener('close',()=>{home.append(f);$('#done').hidden=$('#ok').hidden=true});
+$('.x',pop).onclick=()=>pop.close();pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
+f.addEventListener('reset',()=>pop.open&&setTimeout(pick));
 f.addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');$('#err').textContent=''});
 let busy=false;
 f.addEventListener('submit',async e=>{
