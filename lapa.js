@@ -1,9 +1,8 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* izvēlne */
-const nav=$('#menu'),bg=$('.burger'),menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+const nav=$('#menu'),bg=$('.burger'),menu=o=>{$('#top').classList.toggle('open',o);nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
 bg.onclick=()=>menu(!nav.classList.contains('open'));
 nav.onclick=e=>e.target.closest('a')&&menu(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);bg.focus()}});
@@ -11,28 +10,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('.top'))menu(false)})
 const io=new IntersectionObserver(es=>es.forEach(e=>{const a=$(`nav a[href="#${e.target.id}"]`);a&&a.classList.toggle('cur',e.isIntersecting)}),{rootMargin:'-45% 0px -50%'});
 $$('main section[id]').forEach(s=>io.observe(s));
 
-/* gaismas stars pirmajā skatā: seko pelei, telefonā vienreiz pārslīd pāri */
-const lit=$('.lit'),hero=$('#hero');let x=34,y=42,tx=34,ty=42,raf=0;
-const put=()=>{x+=(tx-x)*.1;y+=(ty-y)*.1;lit.style.setProperty('--x',x+'%');lit.style.setProperty('--y',y+'%');raf=Math.abs(tx-x)+Math.abs(ty-y)>.05?requestAnimationFrame(put):0};
-const go=(a,b)=>{tx=a;ty=b;raf||(raf=requestAnimationFrame(put))};
-if(!calm){
-  if(matchMedia('(hover:hover)').matches)hero.addEventListener('pointermove',e=>{const r=lit.getBoundingClientRect();go((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)});
-  else{x=-20;tx=-20;put();setTimeout(()=>go(50,46),500)}
-}
+/* galvene: augšā daļa no pirmā skata, ritinot balta josla */
+const top=$('#top'),stick=()=>top.classList.toggle('stuck',scrollY>12);
+addEventListener('scroll',stick,{passive:true});stick();
 
-/* pakalpojumi */
-const arts=$$('#svc article'),pic=$('#svcPic');
-const pics=arts.map((a,i)=>{const m=$('img',a).cloneNode();m.alt='';m.className=i?'':'on';pic.append(m);return m});
-const show=(i,toggle)=>arts.forEach((a,k)=>{const on=k===i&&!(toggle&&a.classList.contains('on')&&innerWidth<961);a.classList.toggle('on',on);$('button',a).setAttribute('aria-expanded',on);k===i&&pics.forEach((p,j)=>p.classList.toggle('on',j===i))});
-arts.forEach((a,i)=>$('button',a).onclick=()=>show(i,true));
-
-/* 24 stundu ciparnīca */
-const NS='http://www.w3.org/2000/svg',C=200,R=150,t=[20,8];let full=false;
-const pt=(h,r)=>{const a=h/24*2*Math.PI-Math.PI/2;return[C+r*Math.cos(a),C+r*Math.sin(a)]};
-const el=(n,o,p)=>{const e=document.createElementNS(NS,n);for(const k in o)e.setAttribute(k,o[k]);p.append(e);return e};
-for(let h=0;h<24;h++){const[a,b]=pt(h,h%6?121:115),[c,d]=pt(h,127);el('line',{x1:a,y1:b,x2:c,y2:d,class:'tick'},$('#ticks'));if(h%3===0){const[u,v]=pt(h,188);el('text',{x:u,y:v+5,class:'tl'},$('#ticks')).textContent=h}}
+/* dežūras stundas */
+const t=[20,8];
 const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');
-const len=()=>full?24:(t[1]-t[0]+24)%24||24;
+const len=()=>(t[1]-t[0]+24)%24||24;
 const num=n=>String(n).replace('.',',');
 const f=$('#form'),val=n=>(f.elements[n].value||'').trim();
 const dt=s=>s?s.split('-').reverse().join('.')+'.':'';
@@ -48,24 +33,15 @@ function sum(){
   $('#sum').textContent=s+'.'+(d>1&&!talk()?` Kopā ${num(d*len())} stundas.`:'');
 }
 function draw(){
-  const L=len(),[ax,ay]=pt(t[0],R),[bx,by]=pt(t[1],R),arc=$('#arc');
-  if(L===24){const[mx,my]=pt(t[0]+12,R);arc.setAttribute('d',`M${ax} ${ay}A${R} ${R} 0 0 1 ${mx} ${my}A${R} ${R} 0 0 1 ${ax} ${ay}`)}
-  else arc.setAttribute('d',`M${ax} ${ay}A${R} ${R} 0 ${L>12?1:0} 1 ${bx} ${by}`);
-  [0,1].forEach(i=>{const k=$('#h'+i),[u,v]=pt(t[i],R);k.setAttribute('transform',`translate(${u} ${v})`);k.setAttribute('aria-valuenow',t[i]);k.setAttribute('aria-valuetext',hm(t[i]))});
-  $('#h1').style.display=full?'none':'';
-  $('#dHours').textContent=num(L)+' h';$('#dRange').textContent=L===24?'visa diennakts':hm(t[0])+'–'+hm(t[1]);
-  $$('.presets button').forEach(b=>{const[p,q]=b.dataset.h.split(',').map(Number);b.setAttribute('aria-pressed',q===24?L===24:!full&&p===t[0]&&q===t[1])});
-  sum();
+  const[p,q]=t,L=len(),[x,y]=$$('#day i'),bar=(e,l,w)=>{e.style.left=l/24*100+'%';e.style.width=w/24*100+'%'};
+  if(L===24){bar(x,0,24);bar(y,0,0)}else if(p<q){bar(x,p,q-p);bar(y,0,0)}else{bar(x,p,24-p);bar(y,0,q)}
+  f.elements.h0.value=p;f.elements.h1.value=q;
+  $$('.presets button').forEach(b=>{const[m,n]=b.dataset.h.split(',').map(Number);b.setAttribute('aria-pressed',m===n?L===24:m===p&&n===q)});
+  $('#hours').hidden=talk();sum();
 }
-const set=(i,h)=>{h=(Math.round(h*2)/2+24)%24;full=false;if(h===t[1-i])return;t[i]=h;draw()};
-$$('.presets button').forEach(b=>b.onclick=()=>{const[p,q]=b.dataset.h.split(',').map(Number);full=q===24;t[0]=p;t[1]=q%24;draw()});
-[0,1].forEach(i=>{const k=$('#h'+i),svg=$('#dial');
-  k.addEventListener('pointerdown',e=>{k.setPointerCapture(e.pointerId);k.focus({preventScroll:true});e.preventDefault()});
-  k.addEventListener('pointermove',e=>{if(!k.hasPointerCapture(e.pointerId))return;const r=svg.getBoundingClientRect();set(i,((Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)+Math.PI/2)/(2*Math.PI)*24+24)%24)});
-  k.addEventListener('keydown',e=>{const s={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5,PageUp:3,PageDown:-3}[e.key];if(s){e.preventDefault();set(i,t[i]+s)}});
-});
-f.addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');$('#err').textContent='';if(e.target.name==='from')f.elements.to.min=val('from');sum()});
-$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=$(`#what input[value="${a.dataset.pick}"]`);r.checked=true;sum()}));
+$$('.presets button').forEach(b=>b.onclick=()=>{[t[0],t[1]]=b.dataset.h.split(',').map(Number);draw()});
+f.addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');$('#err').textContent='';if(e.target.name==='from')f.elements.to.min=val('from');t[0]=+val('h0');t[1]=+val('h1');draw()});
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=$(`#what input[value="${a.dataset.pick}"]`);r.checked=true;draw()}));
 const n=new Date(),today=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
 f.elements.from.min=f.elements.to.min=today;
 
