@@ -34,7 +34,9 @@ h2{font-size:clamp(32px,3.3vw,48px)}h3{font-size:24px}
 .hero-text{padding:112px var(--pad) 56px;align-self:center}
 .hero-pic{position:relative}.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 0}
 /* bākugunis iedegas 1,2 s pēc atvēršanas, trīs reizes, un paliek ieslēgtas */
-.hero-pic .beacon{opacity:.75;animation:beacon 3s 1.2s linear both}
+/* .on pieliek lapa.js, kad abas bildes ir ielādētas: lēnā telefona internetā mirgošana citādi beidzas, pirms auto ir redzams */
+.hero-pic .beacon{opacity:0}.hero-pic.on .beacon{animation:beacon 3s 1.2s linear both}
+@keyframes beacon-soft{0%{opacity:0}100%{opacity:.9}}
 @keyframes beacon{0%{opacity:0}8%,16%{opacity:1}30%,36%{opacity:.08}44%,52%{opacity:1}66%,72%{opacity:.08}82%{opacity:1}100%{opacity:.75}}
 h1{text-wrap:balance;font-size:clamp(38px,min(4.7vw,8.6svh),80px);line-height:1.06;letter-spacing:-.02em}
 .hero p{margin:20px 0 30px;font-size:20px;line-height:1.45;max-width:24em}
@@ -42,11 +44,13 @@ h1{text-wrap:balance;font-size:clamp(38px,min(4.7vw,8.6svh),80px);line-height:1.
 
 /* visām sadaļām viens režģis: virsraksts pa kreisi, saturs pa labi */
 .split{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:clamp(32px,4vw,64px)}
-.s-left{display:flex;flex-direction:column;gap:32px}.s-left img{flex:1;width:100%;min-height:320px;contain:size;aspect-ratio:auto;object-fit:cover;border-radius:var(--r)}
-.services ul{list-style:none;padding:0}.services li{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:6px 28px;padding:24px 0;border-top:1px solid #c9cfdb}
-.services li:first-child{border:0;padding-top:8px}.services li:last-child{padding-bottom:0}
-.services h3{font-size:clamp(23px,1.9vw,28px);line-height:1.2}.services h3 a{text-decoration:none}.services h3 a::after{content:"";position:absolute;inset:0}
-.services li:hover h3 a{text-decoration:underline;text-decoration-thickness:2px}
+/* pakalpojumi: nosaukumi lielā rakstā, rinda zem peles kļūst zila kā auto */
+.services ul{list-style:none;padding:0;margin:clamp(20px,2.4vw,36px) calc(var(--pad)*-1) 0}
+.services li{position:relative;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:6px clamp(32px,4vw,64px);align-items:center;padding:clamp(18px,1.7vw,28px) var(--pad);border-radius:var(--r);transition:background-color .15s,color .15s}
+.services li::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:#c9cfdb}
+.services h3{font-size:clamp(32px,4.3vw,72px);line-height:1.05;letter-spacing:-.02em}.services h3 a{text-decoration:none;color:inherit}.services h3 a::after{content:"";position:absolute;inset:0}
+@media(hover:hover){.services li:hover{background:var(--navy);color:#fff}.services li:hover::before,.services li:hover+li::before{opacity:0}}
+.services li:has(:focus-visible){background:var(--navy);color:#fff}
 .ok{font-weight:700}
 
 .plan{background:var(--light);margin-top:0;padding:clamp(40px,5vw,76px) var(--pad)}
@@ -66,7 +70,8 @@ fieldset{border:0;padding:0;min-width:0}legend,.plan form>label{font-weight:650;
 .letters>div>p{margin-top:16px;max-width:24em}.letters .link{min-height:0}
 .letters figure{margin:0 0 36px}.letters figure:last-child{margin:0}blockquote{font-size:clamp(22px,1.95vw,29px);line-height:1.3;font-weight:600;max-width:25em;text-wrap:pretty}figcaption{margin-top:8px;color:var(--grey)}
 
-.contact{background:var(--navy);color:#fff;padding:clamp(44px,5vw,76px) var(--pad)}
+.contact{background:var(--navy);color:#fff;gap:0;grid-template-columns:minmax(0,57fr) minmax(0,43fr)}
+.c-text{padding:clamp(44px,5vw,76px) var(--pad);display:grid;gap:36px;align-content:space-between}.contact>img{width:100%;height:100%;min-height:100%;contain:size;aspect-ratio:auto;object-fit:cover;object-position:60% 40%}
 .phones{margin:26px 0 12px;font-size:clamp(30px,3vw,42px);font-weight:750;line-height:1.3}.phones a{display:block;text-decoration:none;width:fit-content}.phones a:hover{text-decoration:underline}
 .mail{font-size:20px;margin-bottom:18px}.firm h3{margin-bottom:14px}.firm p{max-width:36em;margin-bottom:16px}.hint .link{min-height:0}
 
@@ -85,7 +90,7 @@ dialog{margin:auto;border:0;padding:0;border-radius:var(--r);max-width:min(92vw,
  .hero-pic{order:-1}.hero-pic img{object-position:45% 0}.hero-text{padding:26px var(--pad) 28px}
  h1{font-size:clamp(31px,min(8.9vw,5.4svh),58px)}.hero p{margin:12px 0 20px;font-size:18px}
  .split{grid-template-columns:minmax(0,1fr);gap:28px}
- .s-left{display:contents}.s-left img{order:3;flex:none;contain:none;min-height:0;aspect-ratio:3/2}.services{gap:14px}.services ul{order:2}.services li{grid-template-columns:1fr;padding:17px 0}.services li:last-child{padding-bottom:14px}
+ .services li{grid-template-columns:1fr;padding:18px var(--pad)}.contact{grid-template-columns:1fr;gap:0}.contact>img{order:-1;min-height:0;contain:none;height:auto;aspect-ratio:4/3}
  .plain{padding-top:56px;padding-bottom:56px}.plan{margin-top:0}
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
  .bar{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;position:fixed;z-index:15;left:0;right:0;bottom:0;padding:8px var(--gap) calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 #d5d9e2}
@@ -97,4 +102,7 @@ dialog{margin:auto;border:0;padding:0;border-radius:var(--r);max-width:min(92vw,
  .top nav{max-height:calc(100svh - 60px);overflow:auto}
 }
 @media(max-width:380px){.btn{padding:0 20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}
+ .hero-pic.on .beacon{animation:beacon-soft 2.4s 1.2s ease-in-out both!important}}
+/* mazā ekrānā bākuguns mirdzums ir stiprāks, citādi to nepamana */
+@media(max-width:960px){.hero-pic .beacon{filter:brightness(1.5) drop-shadow(0 0 10px #ff2c14) drop-shadow(0 0 26px #ff2c14)}}
