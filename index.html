@@ -32,7 +32,7 @@
 <section class="block hero" id="hero">
   <div class="hero-text">
     <h1>Fiziskā apsardze objektiem, pasākumiem un kravām</h1>
-    <p>Zvaniet vai aizpildiet pieteikumu: kas jāsargā, kur un kurās stundās.</p>
+    <p>Zvaniet vai atstājiet pieteikumu.</p>
     <div class="acts"><a class="btn white" href="#pieteikt">Pieteikt apsardzi</a><a class="tel" href="tel:+37129418399">29 418 399</a></div>
   </div>
   <div class="hero-pic"><img src="img/auto.webp" width="1500" height="1466" fetchpriority="high" alt="Vanags Drošība dežūrauto naktī, uz motora pārsega uzņēmuma vairogs"><img class="beacon" src="img/bakas.webp" width="1500" height="1466" alt=""></div>
@@ -57,27 +57,14 @@
 </section>
 
 <section class="block plan" id="pieteikt">
-  <h2>Pieteikums</h2>
+  <div><h2>Pieteikums</h2><p>Ātrāk ir piezvanīt: <a href="tel:+37129418399">29 418 399</a></p></div>
   <form id="form" novalidate>
-    <div class="col">
-      <fieldset><legend>Kas jāsargā</legend><div class="chips" id="what"><label><input type="radio" name="what" value="Objekts" checked><span>Objekts</span></label><label><input type="radio" name="what" value="Pasākums"><span>Pasākums</span></label><label><input type="radio" name="what" value="Sporta spēle"><span>Sporta spēle</span></label><label><input type="radio" name="what" value="Krava"><span>Krava</span></label><label><input type="radio" name="what" value="Persona"><span>Persona</span></label><label><input type="radio" name="what" value="Konsultācija"><span>Konsultācija</span></label></div></fieldset>
-      <fieldset id="hours"><legend>Dežūras stundas</legend>
-        <div class="presets" role="group" aria-label="Biežākie laiki"><button type="button" data-h="20,8">Naktī</button><button type="button" data-h="8,18">Dienā</button><button type="button" data-h="18,2">Vakarā</button><button type="button" data-h="0,0">Visu diennakti</button></div>
-        <div class="row"><label>No<select name="h0" id="h0"><option value="0">00:00</option><option value="0.5">00:30</option><option value="1">01:00</option><option value="1.5">01:30</option><option value="2">02:00</option><option value="2.5">02:30</option><option value="3">03:00</option><option value="3.5">03:30</option><option value="4">04:00</option><option value="4.5">04:30</option><option value="5">05:00</option><option value="5.5">05:30</option><option value="6">06:00</option><option value="6.5">06:30</option><option value="7">07:00</option><option value="7.5">07:30</option><option value="8">08:00</option><option value="8.5">08:30</option><option value="9">09:00</option><option value="9.5">09:30</option><option value="10">10:00</option><option value="10.5">10:30</option><option value="11">11:00</option><option value="11.5">11:30</option><option value="12">12:00</option><option value="12.5">12:30</option><option value="13">13:00</option><option value="13.5">13:30</option><option value="14">14:00</option><option value="14.5">14:30</option><option value="15">15:00</option><option value="15.5">15:30</option><option value="16">16:00</option><option value="16.5">16:30</option><option value="17">17:00</option><option value="17.5">17:30</option><option value="18">18:00</option><option value="18.5">18:30</option><option value="19">19:00</option><option value="19.5">19:30</option><option value="20" selected>20:00</option><option value="20.5">20:30</option><option value="21">21:00</option><option value="21.5">21:30</option><option value="22">22:00</option><option value="22.5">22:30</option><option value="23">23:00</option><option value="23.5">23:30</option></select></label><label>Līdz<select name="h1" id="h1"><option value="0">00:00</option><option value="0.5">00:30</option><option value="1">01:00</option><option value="1.5">01:30</option><option value="2">02:00</option><option value="2.5">02:30</option><option value="3">03:00</option><option value="3.5">03:30</option><option value="4">04:00</option><option value="4.5">04:30</option><option value="5">05:00</option><option value="5.5">05:30</option><option value="6">06:00</option><option value="6.5">06:30</option><option value="7">07:00</option><option value="7.5">07:30</option><option value="8" selected>08:00</option><option value="8.5">08:30</option><option value="9">09:00</option><option value="9.5">09:30</option><option value="10">10:00</option><option value="10.5">10:30</option><option value="11">11:00</option><option value="11.5">11:30</option><option value="12">12:00</option><option value="12.5">12:30</option><option value="13">13:00</option><option value="13.5">13:30</option><option value="14">14:00</option><option value="14.5">14:30</option><option value="15">15:00</option><option value="15.5">15:30</option><option value="16">16:00</option><option value="16.5">16:30</option><option value="17">17:00</option><option value="17.5">17:30</option><option value="18">18:00</option><option value="18.5">18:30</option><option value="19">19:00</option><option value="19.5">19:30</option><option value="20">20:00</option><option value="20.5">20:30</option><option value="21">21:00</option><option value="21.5">21:30</option><option value="22">22:00</option><option value="22.5">22:30</option><option value="23">23:00</option><option value="23.5">23:30</option></select></label></div>
-        <div class="day" id="day" aria-hidden="true"><i></i><i></i></div>
-        <div class="scale" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
-      </fieldset>
-      <div class="row"><label>No datuma<input type="date" name="from"></label><label>Līdz datumam<input type="date" name="to"></label></div>
-    </div>
-    <div class="col">
-      <label>Vieta<input name="place" autocomplete="street-address" placeholder="Pilsēta vai adrese"></label>
-      <div class="row"><label>Vārds<input name="name" autocomplete="name" required></label><label>Tālrunis<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label></div>
-      <label>Piezīmes<textarea name="note" rows="3"></textarea></label>
-      <p class="sum" id="sum" aria-live="polite"></p>
-      <p class="err" id="err" role="alert"></p>
-      <div class="acts"><button class="btn" type="submit" value="mail">Sūtīt e-pastā</button><button class="btn line" type="submit" value="sms">Sūtīt SMS</button><button class="link" type="submit" value="copy">Kopēt tekstu</button></div>
-      <p class="hint" id="done">Pieteikums atvērsies jūsu e-pasta vai ziņu lietotnē, un nosūtāt to jūs.</p>
-    </div>
+    <fieldset><legend>Kas jāsargā</legend><div class="chips" id="what"><label><input type="radio" name="what" value="Objekts" checked><span>Objekts</span></label><label><input type="radio" name="what" value="Pasākums"><span>Pasākums</span></label><label><input type="radio" name="what" value="Sporta spēle"><span>Sporta spēle</span></label><label><input type="radio" name="what" value="Krava"><span>Krava</span></label><label><input type="radio" name="what" value="Persona"><span>Persona</span></label><label><input type="radio" name="what" value="Konsultācija"><span>Konsultācija</span></label></div></fieldset>
+    <label>Kur un kad<input name="info" id="info" autocomplete="off" placeholder="Noliktava Jelgavā, katru nakti"></label>
+    <label>Jūsu tālrunis<input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit" value="mail">Sūtīt e-pastā</button><button class="btn line" type="submit" value="sms">Sūtīt SMS</button></div>
+    <p class="hint" id="done" hidden>Nosūtiet ziņu atvērtajā lietotnē. Ja nekas neatvērās, <button class="link" type="button" id="copy">nokopējiet tekstu</button> un sūtiet uz info@vanagsdrosiba.lv.</p>
   </form>
 </section>
 
@@ -102,9 +89,8 @@
   </div>
   <div class="firm">
     <h3>SIA „Vanags Drošība”</h3>
-    <p>Reģ. nr. 40103272390 <button class="link" id="copyReg">Kopēt</button><br>Dibināta 2010. gada 4. februārī<br>Krievupes iela 7A, Langstiņi, Garkalnes pag., Ropažu nov., LV-2137</p>
+    <p>Reģ. nr. 40103272390<br>Dibināta 2010. gada 4. februārī<br>Krievupes iela 7A, Langstiņi, Garkalnes pag., Ropažu nov., LV-2137</p>
     <p>Fiziskās apsardzes reģistrācija 02852022FA, reģistrā kopš 29.09.2022. Uzņēmumam ir civiltiesiskās atbildības apdrošināšana. Ierakstu var atrast <a href="https://elieta-adrpublic.ic.iem.gov.lv/" target="_blank" rel="noopener">Apsardzes darbības reģistrā</a> pēc reģistrācijas numura.</p>
-    <button class="link" id="privOpen">Privātums</button>
   </div>
 </section>
 </main>
@@ -112,7 +98,6 @@
 <div class="bar"><a href="tel:+37129418399">Zvanīt</a><a href="#pieteikt">Pieteikt apsardzi</a></div>
 
 <dialog id="lff"><button class="x" aria-label="Aizvērt">×</button><img src="img/lff.webp" width="900" height="1273" loading="lazy" alt="Latvijas Futbola federācijas pateicība uzņēmumam Vanags Drošība, 2012. gada 27. aprīlis"></dialog>
-<dialog id="priv" class="txt"><button class="x" aria-label="Aizvērt">×</button><h2>Privātums</h2><p>Šī lapa nesaglabā jūsu datus un neizmanto sīkdatnes. Pieteikumu nosūtāt jūs pats no sava e-pasta vai tālruņa.</p><p>Saņemto ziņu SIA „Vanags Drošība” izmanto, lai atbildētu uz pieteikumu. Jautājumi par datiem: <a href="mailto:info@vanagsdrosiba.lv">info@vanagsdrosiba.lv</a>.</p></dialog>
 <script src="lapa.js" defer></script>
 </body>
 </html>
