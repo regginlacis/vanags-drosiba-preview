@@ -10,7 +10,7 @@
 <meta property="og:title" content="Vanags Drošība | Fiziskā apsardze"><meta property="og:description" content="Objektiem, pasākumiem, kravām un personām. Tālr. 29 418 399"><meta property="og:image" content="https://regginlacis.github.io/vanags-drosiba-preview/og.jpg"><meta property="og:url" content="https://regginlacis.github.io/vanags-drosiba-preview/"><meta property="og:type" content="website">
 <link rel="icon" href="img/logo.webp" type="image/webp">
 <link rel="preload" href="fonts/sofia-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stils.css?v=a9d4bebf">
+<link rel="stylesheet" href="stils.css?v=e37ae3c0">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"SIA „Vanags Drošība”","description":"Fiziskās apsardzes pakalpojumi","telephone":["+37129418399","+37126407499"],"email":"info@vanagsdrosiba.lv","url":"https://vanagsdrosiba.lv/","foundingDate":"2010-02-04","taxID":"40103272390","address":{"@type":"PostalAddress","streetAddress":"Krievupes iela 7A, Langstiņi","addressRegion":"Ropažu novads","postalCode":"LV-2137","addressCountry":"LV"}}
 </script>
@@ -23,7 +23,7 @@
   <nav id="menu" aria-label="Galvenā izvēlne">
     <a href="#pakalpojumi">Pakalpojumi</a><a href="#pieteikt">Pieteikums</a><a href="#atsauksmes">Atsauksmes</a><a href="#kontakti">Kontakti</a>
   </nav>
-  <a class="call" href="tel:+37129418399">29 418 399</a>
+  <a class="call" href="tel:+37129418399"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>29 418 399</span></a>
   <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Izvēlne"><i></i><i></i></button>
 </header>
 
@@ -51,24 +51,25 @@
 </section>
 
 <section class="block split plan" id="pieteikt">
-  <div><h2>Pieteikums</h2><p>Ātrāk ir piezvanīt: <a href="tel:+37129418399">29 418 399</a></p></div>
-  <form id="form" data-send="" novalidate>
+  <div><h2>Pieteikums</h2><p>Aizpildiet formu, un mēs piezvanīsim uz norādīto numuru.</p></div>
+  <form id="form" method="post" data-send="" novalidate>
     <fieldset><legend>Kas jāsargā</legend><div class="chips" id="what"><label><input type="radio" name="what" value="Objekts" checked><span>Objekts</span></label><label><input type="radio" name="what" value="Pasākums"><span>Pasākums</span></label><label><input type="radio" name="what" value="Sporta spēle"><span>Sporta spēle</span></label><label><input type="radio" name="what" value="Krava"><span>Krava</span></label><label><input type="radio" name="what" value="Persona"><span>Persona</span></label><label><input type="radio" name="what" value="Konsultācija"><span>Konsultācija</span></label></div></fieldset>
     <label>Kur un kad<input name="info" id="info" autocomplete="off" maxlength="300" placeholder="Noliktava Jelgavā, katru nakti"></label>
+    <label>Jūsu vārds<input name="name" id="name" autocomplete="name" maxlength="60"></label>
     <label>Jūsu tālrunis<input name="phone" id="phone" type="tel" maxlength="30" inputmode="tel" autocomplete="tel" required></label>
     <p class="err" id="err" role="alert"></p>
-    <div class="acts"><button class="btn" type="submit" value="mail">Sūtīt e-pastā</button><button class="btn line" type="submit" value="sms">Sūtīt SMS</button></div>
-    <p class="ok" id="ok" role="status" hidden>Pieteikums nosūtīts.</p>
-    <p class="hint" id="done" hidden>Nosūtiet ziņu atvērtajā lietotnē. Ja nekas neatvērās, <button class="link" type="button" id="copy">nokopējiet tekstu</button> un sūtiet uz info@vanagsdrosiba.lv.</p>
+    <div class="acts"><button class="btn" type="submit">Nosūtīt pieteikumu</button></div>
+    <!--tests--><p class="test">Šis ir priekšskatījums. Forma strādā, bet pieteikums pagaidām nekur netiek nosūtīts.</p><!--/tests-->
   </form>
 </section>
 
 <section class="plain split letters" id="atsauksmes">
-  <div><h2>Klientu atsauksmes</h2><p>Latvijas Futbola federācija 2012. gadā pateicās par sadarbību telpu futbola čempionātā. <button class="link" id="lffOpen">Skatīt pateicību</button></p></div>
+  <div><h2>Klientu atsauksmes</h2></div>
   <div>
-    <figure><blockquote>„...esam apmierināti, jo tas izslēdza gadījumus, kad zog kokmateriālus.”</blockquote><figcaption>SIA „Ormus”, kokmateriālu krautuvju apsardze pie cirsmām</figcaption></figure>
-    <figure><blockquote>„Darbi tika veikti kvalitatīvi un par samērīgu cenu.”</blockquote><figcaption>SIA „Nikars”, fiziskā apsardze Valmierā, 2010. gada maijs–jūlijs</figcaption></figure>
-    <figure><blockquote>„Darbi tika veikti līgumam atbilstošā kvalitātē un līgumā paredzētajā laikā.”</blockquote><figcaption>SIA „Alitrans”, kravu pavadīšana, 2010. gada augusts–septembris</figcaption></figure>
+    <figure><svg class="tile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.8" cy="16.6" r="4.4"/><circle cx="17.2" cy="16.6" r="4.4"/><circle cx="12" cy="7.4" r="4.4"/><circle cx="6.8" cy="16.6" r="1.2"/><circle cx="17.2" cy="16.6" r="1.2"/><circle cx="12" cy="7.4" r="1.2"/></svg><div><blockquote>„...esam apmierināti, jo tas izslēdza gadījumus, kad zog kokmateriālus.”</blockquote><figcaption>SIA „Ormus”, kokmateriālu krautuvju apsardze pie cirsmām</figcaption></div></figure>
+    <figure><svg class="tile" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8.7 11.8l2.4 2.4 4.3-4.6"/></svg><div><blockquote>„Darbi tika veikti kvalitatīvi un par samērīgu cenu.”</blockquote><figcaption>SIA „Nikars”, fiziskā apsardze Valmierā, 2010. gada maijs–jūlijs</figcaption></div></figure>
+    <figure><svg class="tile" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 4h13.5v12H1.5zM15 8.5h4.2L22.5 12v4H15z"/><circle cx="6" cy="18.3" r="2.3"/><circle cx="18.2" cy="18.3" r="2.3"/></svg><div><blockquote>„Darbi tika veikti līgumam atbilstošā kvalitātē un līgumā paredzētajā laikā.”</blockquote><figcaption>SIA „Alitrans”, kravu pavadīšana, 2010. gada augusts–septembris</figcaption></div></figure>
+    <figure><svg class="tile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="6.5"/><path d="M8.2 13.9L7 22.5l5-3 5 3-1.2-8.6"/></svg><div><blockquote>Pateicība par sadarbību telpu futbola čempionātā</blockquote><figcaption>Latvijas Futbola federācija, 2012. gads. <a href="img/lff.webp" target="_blank" rel="noopener">Skatīt pateicību</a></figcaption></div></figure>
   </div>
 </section>
 
@@ -80,7 +81,7 @@
 <section class="block split contact" id="kontakti">
   <div>
     <h2>Kontakti</h2>
-    <p class="phones"><a href="tel:+37129418399">29 418 399</a><a href="tel:+37126407499">26 407 499</a></p>
+    <p class="phones"><a href="tel:+37129418399"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>29 418 399</a><a href="tel:+37126407499"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>26 407 499</a></p>
     <p class="mail"><a href="mailto:info@vanagsdrosiba.lv">info@vanagsdrosiba.lv</a></p>
     <p>Valdes loceklis Ēriks Opeņhovskis</p>
   </div>
@@ -99,8 +100,6 @@
   <p>Pārrunāsim, kas objektā vai pasākumā jāsargā un kā to izdarīt.</p>
   <p class="acts"><button class="btn" id="offGo">Pieteikt konsultāciju</button><a href="tel:+37129418399">29 418 399</a></p>
 </aside>
-<dialog id="pop" aria-labelledby="popT"><button class="x" aria-label="Aizvērt">×</button><div class="pop-head"><h2 id="popT"></h2><p id="popP"></p></div><div class="plan" id="popF"></div></dialog>
-<dialog id="lff"><button class="x" aria-label="Aizvērt">×</button><img src="img/lff.webp" width="900" height="1273" loading="lazy" alt="Latvijas Futbola federācijas pateicība uzņēmumam Vanags Drošība, 2012. gada 27. aprīlis"></dialog>
-<script src="lapa.js?v=3d03c383" defer></script>
+<script src="lapa.js?v=4cc3a63b" defer></script>
 </body>
 </html>
