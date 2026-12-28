@@ -33,6 +33,9 @@ h2{font-size:clamp(32px,3.3vw,48px)}h3{font-size:24px}
 .hero{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);min-height:min(calc(100svh - 2*var(--gap)),940px);background:var(--navy);color:#fff}
 .hero-text{padding:128px var(--pad) var(--pad);align-self:end}
 .hero-pic{position:relative}.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 0}
+/* bākugunis iedegas 1,2 s pēc atvēršanas, trīs reizes, un paliek ieslēgtas */
+.hero-pic .beacon{opacity:.75;animation:beacon 3s 1.2s linear both}
+@keyframes beacon{0%{opacity:0}8%,16%{opacity:1}30%,36%{opacity:.08}44%,52%{opacity:1}66%,72%{opacity:.08}82%{opacity:1}100%{opacity:.75}}
 h1{text-wrap:balance;font-size:clamp(38px,min(4.3vw,8svh),70px);line-height:1.06;letter-spacing:-.02em}
 .hero p{margin:20px 0 30px;font-size:20px;line-height:1.45;max-width:24em}
 .tel{font-weight:750;font-size:22px;text-decoration:none;padding:10px 0}.tel:hover{text-decoration:underline}
@@ -96,4 +99,4 @@ dialog.txt{padding:36px 32px}dialog.txt p{margin-top:16px}
 }
 @media(min-width:961px) and (max-aspect-ratio:1/1){.hero{min-height:62svh}}
 @media(max-width:380px){.btn{padding:0 20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
