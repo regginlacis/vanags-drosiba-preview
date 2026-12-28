@@ -68,7 +68,7 @@ $('#copy').onclick=async e=>{const b=e.currentTarget;
 const d=$('#lff');$('#lffOpen').onclick=()=>d.showModal();$('.x',d).onclick=()=>d.close();d.onclick=e=>e.target===d&&d.close();
 })();
 
-/* bākugunis: sākas, kad bildes ir ielādētas un lapa ir redzama */
+/* gaismas pirmajā skatā: sākas, kad bildes ir ielādētas un lapa ir redzama */
 const pic=document.querySelector('.hero-pic');
 const start=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',start);pic.classList.add('on')}};
 Promise.all([...pic.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{document.addEventListener('visibilitychange',start);start()});
