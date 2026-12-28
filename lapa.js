@@ -16,13 +16,23 @@ addEventListener('scroll',stick,{passive:true});stick();
 
 /* pieteikums: atver apmeklētāja e-pastu vai SMS ar gatavu tekstu */
 const f=$('#form'),val=n=>f.elements[n].value.trim(),done=$('#done');
+if(f.dataset.send)$('button[value=mail]',f).textContent='Nosūtīt pieteikumu';
 const text=nl=>['Kas jāsargā: '+val('what'),val('info')&&'Kur un kad: '+val('info'),'Tālrunis: '+val('phone')].filter(Boolean).join(nl);
 $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$(`#what input[value="${a.dataset.pick}"]`).checked=true}));
 f.addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');$('#err').textContent=''});
-f.addEventListener('submit',e=>{
+let busy=false;
+f.addEventListener('submit',async e=>{
   e.preventDefault();
   if(val('phone').replace(/\D/g,'').length<8){f.elements.phone.setAttribute('aria-invalid','true');$('#err').textContent='Ierakstiet tālruņa numuru ar vismaz 8 cipariem.';f.elements.phone.focus();return}
+  if(busy)return;busy=true;setTimeout(()=>busy=false,1500); /* atkārtoti pieskārieni neatver ziņu vairākas reizes */
   const sms=e.submitter&&e.submitter.value==='sms';
+  /* ja data-send norāda uz serveri (sutit.php), e-pasts aiziet uzreiz; ja neizdodas, atveras e-pasta lietotne */
+  if(!sms&&f.dataset.send){
+    const b=e.submitter||$('button[value=mail]',f);b.disabled=true;
+    const sent=await fetch(f.dataset.send,{method:'POST',body:new FormData(f)}).then(r=>r.ok).catch(()=>false);
+    b.disabled=false;if(sent){f.reset();done.hidden=true;$('#ok').hidden=false;return}
+  }
+  $('#ok').hidden=true;
   location.href=sms?'sms:+37129418399?&body='+encodeURIComponent('Apsardzes pieteikums\n'+text('\n')):'mailto:info@vanagsdrosiba.lv?subject='+encodeURIComponent('Apsardzes pieteikums: '+val('what'))+'&body='+encodeURIComponent(text('\r\n'));
   done.hidden=false;
 });

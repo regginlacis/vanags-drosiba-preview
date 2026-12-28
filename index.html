@@ -21,7 +21,7 @@
 <header class="top" id="top">
   <a class="brand" href="#hero" aria-label="Vanags Drošība, uz sākumu"><img src="img/logo.webp" alt="" width="209" height="223"><span>Vanags Drošība</span></a>
   <nav id="menu" aria-label="Galvenā izvēlne">
-    <a href="#pakalpojumi">Pakalpojumi</a><a href="#auto">Auto un formas</a><a href="#pieteikt">Pieteikums</a><a href="#atsauksmes">Atsauksmes</a><a href="#kontakti">Kontakti</a>
+    <a href="#pakalpojumi">Pakalpojumi</a><a href="#pieteikt">Pieteikums</a><a href="#atsauksmes">Atsauksmes</a><a href="#kontakti">Kontakti</a>
   </nav>
   <a class="call" href="tel:+37129418399">29 418 399</a>
   <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Izvēlne"><i></i><i></i></button>
@@ -38,32 +38,31 @@
   <div class="hero-pic"><img src="img/auto.webp" width="1500" height="1466" fetchpriority="high" alt="Vanags Drošība dežūrauto naktī, uz motora pārsega uzņēmuma vairogs"><img class="beacon" src="img/bakas.webp" width="1500" height="1466" alt=""></div>
 </section>
 
-<section class="plain services" id="pakalpojumi">
+<section class="services" id="pakalpojumi">
   <h2>Pakalpojumi</h2>
-  <div class="svc">
+  <img class="s-wide" src="img/autoparks.webp" width="2000" height="1204" loading="lazy" alt="Divi Vanags Drošība apvidus auto ar uzņēmuma vairogu uz durvīm">
+  <div class="s-text">
     <div><h3><a href="#pieteikt" data-pick="Objekts">Objektu apsardze</a></h3><p>Uzņēmumi, noliktavas un mājas, visu diennakti vai noteiktās stundās. Apsargs uztur kārtību, kontrolē darbiniekus un aiztur pārkāpējus.</p></div>
-    <div><h3><a href="#pieteikt" data-pick="Pasākums">Pasākumi un klubi</a></h3><p>Svētki, koncerti un naktsklubi. Apsargi uztur kārtību un pārtrauc konfliktus.</p></div>
-    <div><h3><a href="#pieteikt" data-pick="Sporta spēle">Sporta spēles</a></h3><p>Kārtība laukuma malā un tribīnēs. 2011./2012. gada sezonā sadarbojāmies ar Latvijas Futbola federāciju telpu futbola čempionātā.</p></div>
-    <div><h3><a href="#pieteikt" data-pick="Krava">Kravu pavadīšana</a></h3><p>Pārbaudām un pavadām kravu, vienu automašīnu vai kolonnu visā Latvijā.</p></div>
+    <div><h3><a href="#pieteikt" data-pick="Krava">Kravu pavadīšana</a></h3><p>Pārbaudām un pavadām kravu, vienu automašīnu vai kolonnu visā Latvijā. Izbraukumiem ir pieci auto.</p></div>
+  </div>
+  <div class="s-event"><img src="img/pasakums.webp" width="900" height="675" loading="lazy" alt="Uzraksts Security uz apsarga krekla muguras"><h3><a href="#pieteikt" data-pick="Pasākums">Pasākumi un klubi</a></h3><p>Svētki, koncerti un naktsklubi. Apsargi uztur kārtību un pārtrauc konfliktus.</p></div>
+  <div class="s-sport"><img src="img/sports.webp" width="1170" height="800" loading="lazy" alt="Rezultātu tablo telpu futbola spēlē Nikars pret Raba"><h3><a href="#pieteikt" data-pick="Sporta spēle">Sporta spēles</a></h3><p>Kārtība laukuma malā un tribīnēs. 2011./2012. gada sezonā sadarbojāmies ar Latvijas Futbola federāciju telpu futbola čempionātā.</p></div>
+  <img class="s-form" src="img/forma.webp" width="740" height="508" loading="lazy" alt="Uzraksts Vanags Drošība uz formas muguras">
+  <div class="s-text s-last">
     <div><h3><a href="#pieteikt" data-pick="Persona">Miesassargi</a></h3><p>Apsargi, kuri papildus sertifikātam nokārtojuši miesassarga kursu. Sargā no uzbrukuma, vajāšanas un konfidenciālas informācijas noplūdes.</p></div>
     <div><h3><a href="#pieteikt" data-pick="Konsultācija">Konsultācijas</a></h3><p>Pārrunājam, kas objektā vai pasākumā jāsargā un kā to izdarīt.</p></div>
   </div>
 </section>
 
-<section class="cars" id="auto">
-  <img class="wide" src="img/autoparks.webp" width="2000" height="1204" loading="lazy" alt="Divi Vanags Drošība apvidus auto ar uzņēmuma vairogu uz durvīm">
-  <div class="cars-text"><h2>Auto un formas</h2><p>Izbraukumiem ir pieci auto. Uz auto ir uzņēmuma vairogs, uz apsarga formas muguras ir uzraksts „Vanags Drošība”.</p><p>Apsargi strādā ar rācijām, mobilajiem tālruņiem un speclīdzekļiem.</p></div>
-  <img class="form-pic" src="img/forma.webp" width="1300" height="892" loading="lazy" alt="Uzraksts Vanags Drošība uz formas muguras">
-</section>
-
 <section class="block plan" id="pieteikt">
   <div><h2>Pieteikums</h2><p>Ātrāk ir piezvanīt: <a href="tel:+37129418399">29 418 399</a></p></div>
-  <form id="form" novalidate>
+  <form id="form" data-send="" novalidate>
     <fieldset><legend>Kas jāsargā</legend><div class="chips" id="what"><label><input type="radio" name="what" value="Objekts" checked><span>Objekts</span></label><label><input type="radio" name="what" value="Pasākums"><span>Pasākums</span></label><label><input type="radio" name="what" value="Sporta spēle"><span>Sporta spēle</span></label><label><input type="radio" name="what" value="Krava"><span>Krava</span></label><label><input type="radio" name="what" value="Persona"><span>Persona</span></label><label><input type="radio" name="what" value="Konsultācija"><span>Konsultācija</span></label></div></fieldset>
-    <label>Kur un kad<input name="info" id="info" autocomplete="off" placeholder="Noliktava Jelgavā, katru nakti"></label>
-    <label>Jūsu tālrunis<input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    <label>Kur un kad<input name="info" id="info" autocomplete="off" maxlength="300" placeholder="Noliktava Jelgavā, katru nakti"></label>
+    <label>Jūsu tālrunis<input name="phone" id="phone" type="tel" maxlength="30" inputmode="tel" autocomplete="tel" required></label>
     <p class="err" id="err" role="alert"></p>
     <div class="acts"><button class="btn" type="submit" value="mail">Sūtīt e-pastā</button><button class="btn line" type="submit" value="sms">Sūtīt SMS</button></div>
+    <p class="ok" id="ok" role="status" hidden>Pieteikums nosūtīts.</p>
     <p class="hint" id="done" hidden>Nosūtiet ziņu atvērtajā lietotnē. Ja nekas neatvērās, <button class="link" type="button" id="copy">nokopējiet tekstu</button> un sūtiet uz info@vanagsdrosiba.lv.</p>
   </form>
 </section>
