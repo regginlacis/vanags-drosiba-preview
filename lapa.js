@@ -15,7 +15,7 @@ const top=$('#top'),stick=()=>top.classList.toggle('stuck',scrollY>12);
 addEventListener('scroll',stick,{passive:true});stick();
 
 /* pieteikums: sūta uz adresi, kas ierakstīta build.py (SEND), un atver paldies.html.
-   Kamēr adreses nav, nekas netiek sūtīts, un abās lapās par to ir rakstīts. */
+   Kamēr adreses nav, nekas netiek sūtīts, atveras tikai paldies lapa. Pirms palaišanas SEND jāaizpilda! */
 const f=$('#form'),val=n=>f.elements[n].value.trim(),err=t=>{$('#err').textContent=t};
 const pick=v=>{$(`#what input[value="${v}"]`).checked=true};
 $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
@@ -35,10 +35,12 @@ f.addEventListener('submit',async e=>{
 const off=$('#offer');let was=false;
 try{was=!!sessionStorage.piedavajums}catch{}
 function seen(){was=true;off.hidden=true;try{sessionStorage.piedavajums=1}catch{}}
+/* logs nekad nestāv virs formas vai kontaktiem: ja tie ir ekrānā, to nerāda, un atvērtu aizver */
+const near=()=>['#pieteikt','#kontakti'].some(s=>{const r=$(s).getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
+addEventListener('scroll',()=>{if(!off.hidden&&near())seen()},{passive:true});
 const show=()=>{
   if(was||document.hidden||nav.classList.contains('open')||f.contains(document.activeElement)||val('info')||val('name')||val('phone'))return;
-  const b=$('#pieteikt').getBoundingClientRect(),k=$('#kontakti').getBoundingClientRect();
-  if(b.top<innerHeight*.7&&b.bottom>innerHeight*.3||k.top<innerHeight*.7)return; /* forma vai kontakti jau ir acu priekšā */
+  if(near())return;
   seen();off.hidden=false};
 const t0=Date.now();
 setInterval(()=>{if(!was&&(Date.now()-t0>15000||Date.now()-t0>5000&&scrollY>innerHeight*.6))show()},1000);
